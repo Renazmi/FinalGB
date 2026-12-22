@@ -1,0 +1,26 @@
+{
+  "name": "greenb",
+  "version": "1.0.0",
+  "description": "GreenB1",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Renazmi/GreenB.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Renazmi/GreenB/issues"
+  },
+  "homepage": "https://github.com/Renazmi/GreenB#readme",
+  "dependencies": {
+    "jsonfile": "^6.2.1",
+    "moment": "^2.31.0",
+    "simple-git": "^4.3.0"
+  }
+}
