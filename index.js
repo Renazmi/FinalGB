@@ -25,15 +25,16 @@ const makeCommitAt = async (targetMoment) => {
 };
 
 const monthWeight = (monthIndex) => {
-  const weights = [0.7, 0.85, 1.05, 0.9, 0.75, 0.8, 0.65, 0.95, 1.15, 1.0, 0.85, 1.2];
+  const weights = [0.8, 0.9, 1.05, 0.95, 0.88, 0.9, 0.85, 1.0, 1.12, 1.05, 1.0, 1.18];
   return weights[monthIndex] ?? 1;
 };
 
+// Shorter, less frequent lulls so wide gray bands don't linger
 const pickArc = () => {
   const r = Math.random();
-  if (r < 0.12) return { type: "away", days: 3 + Math.floor(Math.random() * 5) };
-  if (r < 0.34) return { type: "lull", days: 3 + Math.floor(Math.random() * 6) };
-  if (r < 0.80) return { type: "steady", days: 4 + Math.floor(Math.random() * 8) };
+  if (r < 0.05) return { type: "away", days: 2 + Math.floor(Math.random() * 2) };
+  if (r < 0.24) return { type: "lull", days: 2 + Math.floor(Math.random() * 4) };
+  if (r < 0.78) return { type: "steady", days: 4 + Math.floor(Math.random() * 7) };
   return { type: "crunch", days: 2 + Math.floor(Math.random() * 4) };
 };
 
@@ -43,48 +44,49 @@ const commitsForDay = (arcType, dayOfWeek, mWeight) => {
   const r = Math.random();
 
   if (arcType === "away") {
-    if (isSun || isSat) return 0;
-    return r < 0.88 ? 0 : 1;
+    if (isSun) return 0;
+    if (isSat) return r < 0.75 ? 0 : 1;
+    return r < 0.55 ? 0 : 1;
   }
 
   if (arcType === "lull") {
-    if (isSun) return r < 0.9 ? 0 : 1;
-    if (isSat) return r < 0.78 ? 0 : 1;
-    if (r < 0.58) return 0;
-    if (r < 0.88) return 1;
+    if (isSun) return r < 0.72 ? 0 : 1;
+    if (isSat) return r < 0.52 ? 0 : r < 0.9 ? 1 : 2;
+    if (r < 0.28) return 0;
+    if (r < 0.76) return 1;
     return 2;
   }
 
   if (arcType === "crunch") {
-    const boost = Math.min(1.25, Math.max(0.75, mWeight));
-    if (isSun) return r < 0.45 ? 0 : r < 0.8 ? 2 : 3;
-    if (isSat) return r < 0.3 ? 0 : r < 0.65 ? 2 : r < 0.9 ? 4 : 5;
-    if (r < 0.10 / boost) return 0;
-    if (r < 0.26) return 1;
+    const boost = Math.min(1.2, Math.max(0.85, mWeight));
+    if (isSun) return r < 0.35 ? 0 : r < 0.75 ? 1 : r < 0.94 ? 3 : 4;
+    if (isSat) return r < 0.22 ? 0 : r < 0.55 ? 2 : r < 0.85 ? 4 : 6;
+    if (r < 0.06 / boost) return 0;
+    if (r < 0.22) return 1;
     if (r < 0.48) return 3;
-    if (r < 0.75) return 5;
-    if (r < 0.92) return 7;
-    return 9;
+    if (r < 0.78) return 5;
+    if (r < 0.94) return 7;
+    return 8;
   }
 
-  if (isSun) return r < 0.82 ? 0 : r < 0.96 ? 1 : 2;
-  if (isSat) return r < 0.62 ? 0 : r < 0.88 ? 1 : 3;
-  if (r < 0.28) return 0;
-  if (r < 0.60) return 1;
+  if (isSun) return r < 0.62 ? 0 : r < 0.92 ? 1 : 2;
+  if (isSat) return r < 0.42 ? 0 : r < 0.80 ? 1 : r < 0.95 ? 2 : 4;
+  if (r < 0.14) return 0;
+  if (r < 0.54) return 1;
   if (r < 0.80) return 2;
-  if (r < 0.92) return 4;
-  if (r < 0.98) return 6;
-  return 8;
+  if (r < 0.92) return 3;
+  if (r < 0.98) return 5;
+  return 7;
 };
 
 const hourForCommit = (dayOfWeek, arcType) => {
   const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
   const r = Math.random();
 
-  if (arcType === "crunch" && r > 0.85) return 21 + Math.floor(Math.random() * 3);
+  if (arcType === "crunch" && r > 0.84) return 21 + Math.floor(Math.random() * 3);
   if (isWeekend) return r < 0.55 ? 13 + Math.floor(Math.random() * 5) : 18 + Math.floor(Math.random() * 5);
-  if (r < 0.25) return 9 + Math.floor(Math.random() * 3);
-  if (r < 0.72) return 13 + Math.floor(Math.random() * 5);
+  if (r < 0.28) return 9 + Math.floor(Math.random() * 3);
+  if (r < 0.74) return 13 + Math.floor(Math.random() * 5);
   return 19 + Math.floor(Math.random() * 4);
 };
 
